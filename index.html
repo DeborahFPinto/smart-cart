@@ -14,6 +14,7 @@
     <h2><a href="#parte-mecanica">Mecânica</a></h2>
     <h2><a href="#parte-eletronica">Eletrônica</a></h2>
     <h2><a href="#parte-software">Software</a></h2>
+    <h2><a href="#resultados">Resultados</a></h2>
 </header>
 
 <body>
@@ -31,12 +32,18 @@
 
     <div class="container" id="sobre">
         <div class="container" id="sobre-image">
-            <img src="https://via.placeholder.com/720x480" alt="Imagem de exemplo">
+            <img src="assets/modelo_case_3d.jpg" alt="Modelo 3D do case do Smart Cart no FreeCAD">
         </div>
         
         <div class="container" id="sobre-texto">
             <h2>Sobre o Smart Cart</h2>
-            <p>O Smart Cart é um carrinho de compras inteligente que ajuda você a gerenciar suas compras de forma eficiente e prática.</p>
+            <p>O Smart Cart é um carrinho de supermercado que identifica os produtos por RFID UHF assim que eles entram no cesto. A lista e o total aparecem numa tela touch, e o pagamento é feito ali mesmo por QR Code PIX, sem passar pelo caixa.</p>
+            <p>A ideia é ser barato: uma ESP32 com display, um leitor YRM100 e etiquetas passivas H9, presos no guidão de um carrinho comum.</p>
+            <div class="destaques">
+                <div><strong>&lt; 1,5 s</strong><span>da leitura da tag até o item aparecer na tela</span></div>
+                <div><strong>R$ 672</strong><span>custo total do protótipo</span></div>
+                <div><strong>PIX</strong><span>pagamento direto no carrinho</span></div>
+            </div>
         </div>
     </div>
 
@@ -44,21 +51,33 @@
         <div class="container" id="mecanica-texto">
             <h2>Parte Mecânica</h2>
             <p>A parte mecânica do Smart Cart foi modelada no FreeCAD e busca permitir fácil acesso aos componentes, além de permitir que a fonte seja carregada sem desmontá-lo, e permitir uma angulação do sensor para o interior do carrinho.</p>
+            <ul>
+                <li>Case impresso em 3D (PLA), preso no guidão com abraçadeiras metálicas.</li>
+                <li>Tela inclinada para o usuário; leitor RFID voltado para dentro do cesto.</li>
+                <li>O cesto aramado funciona como gaiola de Faraday: bloqueia as leituras de produtos das prateleiras e de baixo do carrinho.</li>
+            </ul>
         </div>
 
         <div class="container" id="mecanica-image">
-            <video src="assets/video3d.mp4" alt="Imagem de exemplo" autoplay muted loop></video>   
+            <video src="assets/video3d.mp4" aria-label="Animação do modelo 3D do Smart Cart" autoplay muted loop playsinline></video>
         </div>
     </div>
 
     <div class="container" id="parte-eletronica">
         <div class="container" id="eletronica-image">
-            <img src="assets/diagramaeletronico.jpeg" alt="Imagem de exemplo">
+            <img src="assets/diagramaeletronico_sem_fundo.png" alt="Diagrama elétrico: ligação UART entre o leitor RFID YRM100 e a ESP32-3248S035C">
+            <img src="assets/esp_sem_fundo.webp" alt="Placa ESP32-3248S035C com tela touch">
         </div>
 
         <div class="container" id="eletronica-texto">
             <h2>Parte Eletrônica</h2>
-            <p>A parte eletrônica do Smart Cart é composta por uma ESP32-3248S035c e um leitor RFID YRM100 UHF</p>
+            <p>A parte eletrônica do Smart Cart é composta por uma ESP32-3248S035C (ESP32 com tela touch de 3,5") e um leitor RFID UHF YRM100, alimentados por um power bank de 10.000 mAh.</p>
+            <ul>
+                <li>Comunicação UART a 115.200 bps, com TX e RX cruzados.</li>
+                <li>Pino EN do leitor ligado direto no +5 V, deixando o módulo sempre ativo.</li>
+                <li>Antena em 20 dBm, lendo etiquetas passivas H9.</li>
+                <li>Sem capacitores externos: nos testes de bancada, o regulador da placa e o power bank seguraram os picos de corrente do leitor.</li>
+            </ul>
         </div>
     
     </div>
@@ -66,13 +85,40 @@
     <div class="container" id="parte-software">
         <div class="container" id="software-texto">
             <h2>Parte Software</h2>
-            <p>A parte software do Smart Cart é composta por um sistema de gerenciamento de inventário e um aplicativo mobile para controle remoto.</p>
+            <p>O software foi dividido em três partes, cada uma modelada por um diagrama de estados (clique nas imagens para ampliar):</p>
+            <ul>
+                <li><b>Firmware (ESP32 + FreeRTOS):</b> um núcleo cuida da leitura RFID e da tela, o outro do Wi-Fi e da sincronização. Se a rede cair, o carrinho continua funcionando com o catálogo salvo na flash.</li>
+                <li><b>Backend (Supabase + Asaas):</b> gera a cobrança PIX, recebe a confirmação por webhook e dá baixa no estoque uma única vez.</li>
+                <li><b>Painel administrativo (PWA):</b> produtos, vínculo de tags, vendas, carrinhos ativos e faturamento.</li>
+            </ul>
         </div>
 
         <div class="container" id="software-image">
-            <img src="assets/admin.png" alt="Imagem de exemplo"></img>
-            <img src="assets/supabase.png" alt="Imagem de exemplo"></img>   
-            <img src="assets/firmware.png" alt="Imagem de exemplo"></img>   
+            <img src="assets/firmware.png" alt="Diagrama de estados do firmware dual-core da ESP32">
+            <img src="assets/supabase.png" alt="Diagrama de estados das cobranças PIX no backend (Supabase e Asaas)">
+            <img src="assets/admin.png" alt="Diagrama de estados da navegação do painel administrativo">
+        </div>
+    </div>
+
+    <div class="container" id="resultados">
+        <div class="container" id="resultados-image">
+            <img src="assets/foto_carrinho.jpg" alt="Protótipo no guidão de um carrinho de supermercado, mostrando um item lido por RFID">
+            <img src="assets/painel_pwa.jpg" alt="Tela de métricas do painel administrativo no celular">
+        </div>
+
+        <div class="container" id="resultados-texto">
+            <h2>Resultados</h2>
+            <p>O protótipo foi testado de ponta a ponta num carrinho de verdade: leitura do produto, total na tela, QR Code PIX e baixa no estoque.</p>
+            <ul>
+                <li>O item aparece na tela em menos de 1,5 s depois da leitura.</li>
+                <li>Com o Wi-Fi desligado no meio da compra, o carrinho continuou somando itens normalmente.</li>
+                <li>Pagamentos confirmados por webhook, sem vendas duplicadas.</li>
+            </ul>
+            <h3>Limitações</h3>
+            <ul>
+                <li>Embalagens Tetra Pak: a camada de alumínio atrapalha a leitura das tags.</li>
+                <li>As tags H9 têm alcance curto; outro modelo testado se saiu melhor.</li>
+            </ul>
         </div>
     </div>
 
@@ -84,7 +130,7 @@
             <button type="button" data-zoom="in" aria-label="Aumentar zoom">+</button>
         </div>
         <div class="lightbox-stage">
-            <img src="" alt="Expanded software preview">
+            <img src="" alt="Imagem ampliada">
         </div>
     </div>
 
