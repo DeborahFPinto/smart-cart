@@ -34,7 +34,7 @@ function closeLightbox() {
     updateLightboxImage();
 }
 
-document.querySelectorAll("#software-image img").forEach((image) => {
+document.querySelectorAll("#sobre-image img, #eletronica-image img, #software-image img, #resultados-image img").forEach((image) => {
     image.style.cursor = "zoom-in";
 
     image.addEventListener("click", () => {
